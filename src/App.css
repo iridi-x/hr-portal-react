@@ -167,7 +167,7 @@
 
   &::before,
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     top: -4.5px;
     border: 5px solid transparent;
@@ -181,4 +181,21 @@
     right: 0;
     border-right-color: var(--border);
   }
+}
+
+.navClass {
+  width: 20px;
+  background-color: #000001;
+  padding: 1 rem;
+}
+
+.active {
+  color: orange;
+  text-decoration: underline;
+}
+
+.nav-items {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
 }
