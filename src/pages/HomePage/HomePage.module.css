@@ -1,0 +1,11 @@
+.main {
+  padding: 2rem;
+  margin-right: 5rem;
+  margin-left: 5rem;
+  border: 1px solid;
+  border-radius: 5px;
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+
+  color: var(--color-text);
+}

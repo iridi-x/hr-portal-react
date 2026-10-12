@@ -1,3 +1,33 @@
+:root {
+  /*
+   The -bg values pair with their matching status color for pills and banners, and --color-accent-bg with --color-accent-text covers things like avatar circles and selected states. --color-on-accent is the text color for anything sitting on a solid accent fill, like the primary button.
+  */
+
+  /* Surfaces */
+  --color-bg: #14171f;
+  --color-surface: #1c2029;
+  --color-surface-raised: #252a35;
+  --color-border: #2f3542;
+
+  /* Text */
+  --color-text: #e6e9f0;
+  --color-text-secondary: #9aa3b5;
+
+  /* Accent */
+  --color-accent: #7c9cff;
+  --color-accent-bg: #2a3350;
+  --color-accent-text: #b9c8ff;
+  --color-on-accent: #14171f;
+
+  /* Status */
+  --color-success: #7fddb8;
+  --color-success-bg: #1e3a32;
+  --color-warning: #f2c97d;
+  --color-warning-bg: #3d3320;
+  --color-danger: #f5a3a7;
+  --color-danger-bg: #40252a;
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
