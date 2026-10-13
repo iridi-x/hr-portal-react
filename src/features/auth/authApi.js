@@ -20,7 +20,7 @@ export async function getSession() {
   const match = mockUsers.find((u) => u.id === id);
   if (!match) throw { status: 401 };
   const { password: _, ...user } = match;
-  return { user, permissions: [user.permissions] };
+  return { user, permissions: user.permissions };
 }
 
 export async function logout() {

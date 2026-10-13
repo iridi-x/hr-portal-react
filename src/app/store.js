@@ -4,12 +4,11 @@ import { configureStore } from "@reduxjs/toolkit";
 //
 import loggerMiddleware from "../middleware/loggerMiddleware.js";
 
-
 export const store = configureStore({
-	reducer: {
-		...
-	},
+  reducer: {
+    auth: authReducer,
+  },
 
-	middleware: (getDefaultMiddleware) => 
-		getDefaultMiddleware().concat(loggerMiddleware),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(loggerMiddleware),
 });
