@@ -27,3 +27,6 @@ export function bootstrapSession() {
     }
   };
 }
+
+export const { sessionLoaded, sessionCleared } = authSlice.actions;
+export default authSlice.reducer;
