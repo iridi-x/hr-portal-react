@@ -27,7 +27,7 @@ const router = createBrowserRouter([
       { path: "login", element: <LoginPage /> },
       // TODO:
       // 1. add forbidden page here once it is created
-      // 2. add Requrepermission for RBAC to routes
+      // 2. add RequrePermission for RBAC to routes
       { path: "forbidden", element: <LoginPage /> },
       {
         element: <RequireAuth />,

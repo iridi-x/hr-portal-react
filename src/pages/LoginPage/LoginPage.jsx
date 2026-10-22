@@ -1,19 +1,83 @@
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { login } from "../../features/auth/authApi";
+import styles from "./LoginPage.module.css";
+import { useLocation, useNavigate } from "react-router";
 // after successful login thunk we need to
 // const from = location.state?.from?.pathname ?? "/dashboard"
 // navigate(from, {replace: true });
 //
 // TODO:
-//  1. Create Thunk
+//  1. Create Thunkk
 //  2. Add Form state and Validation
+//
 //
 
 export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+  const [pending, setPending] = useState(null);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname ?? "/dashboard";
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError(null);
+    setPending(true);
+    try {
+      await dispatch(login(email, password));
+      navigate(from, { replace: true });
+    } catch {
+      setError("The email and password does not match....");
+    } finally {
+      setPending(false);
+    }
+  }
+
   return (
     <>
       <section className="">
         <p>Please login</p>
-        <input type="username"></input>
-        <input type="password"></input>
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => {
+              setError(false);
+              setEmail(e.target.value);
+            }}
+            required
+          />
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="password"
+            value={password}
+            onChange={(e) => {
+              setError(false);
+              setPassword(e.target.value);
+            }}
+            required
+          />
+
+          {error && <p role="alert">{error}</p>}
+          <button
+            type="submit"
+            className={styles.primaryButton}
+            disabled={pending}
+          >
+            {pending ? "Logging in..." : "Login"}
+          </button>
+        </form>
       </section>
     </>
   );

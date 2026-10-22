@@ -9,8 +9,11 @@ export default function RequireAuth() {
   const location = useLocation();
 
   if (status === "loading") return <p>checking your session...</p>;
-  if (status === "authenticated") {
+  if (status !== "authenticated") {
     return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+  if (status === "authenticated") {
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <Outlet />;

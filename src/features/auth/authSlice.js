@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { getSession } from "./authApi";
 
 const authSlice = createSlice({
   name: "auth",

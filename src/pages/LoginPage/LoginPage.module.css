@@ -1,0 +1,12 @@
+.form {
+  width: 5rem;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  border: 1px red;
+  border-radius: 5px;
+}
+
+.primaryButton {
+  color: red;
+}
