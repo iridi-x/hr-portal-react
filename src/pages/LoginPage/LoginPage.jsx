@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 //import { login } from "../../features/auth/authApi";
 import { loginUser } from "../../features/auth/authSlice";
 import styles from "./LoginPage.module.css";
@@ -25,6 +25,9 @@ export default function LoginPage() {
   const location = useLocation();
 
   const from = location.state?.from?.pathname ?? "/homepage";
+
+  const status = useSelector((s) => s.auth.status);
+  if (status === "authenticated") return navigate(from, { replace: true });
 
   async function handleSubmit(e) {
     e.preventDefault();

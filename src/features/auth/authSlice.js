@@ -36,5 +36,11 @@ export function loginUser(email, password) {
   };
 }
 
+export function logoutUser() {
+  return async (dispach) => {
+    dispach(sessionCleared());
+  };
+}
+
 export const { sessionLoaded, sessionCleared } = authSlice.actions;
 export default authSlice.reducer;

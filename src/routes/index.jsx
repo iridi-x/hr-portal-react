@@ -2,7 +2,7 @@
 // import NotFoundPage from "../pages/NotFound/index.jsx";
 //
 
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import HomePage from "../pages/HomePage/";
 import NotFoundPage from "../pages/NotFoundPage";
@@ -31,17 +31,16 @@ const router = createBrowserRouter([
       {
         element: <RootLayout />,
         children: [
+          { index: true, element: <Navigate to="/homepage" replace /> },
           {
             path: "/homepage",
             element: <HomePage />,
-            children: [
-              { index: true, loader: delayedLoader, element: <MyLeave /> },
-            ],
+            children: [],
           },
+          { path: "/myleave", loader: delayedLoader, element: <MyLeave /> },
+          { path: "*", element: <NotFoundPage /> },
         ],
       },
-
-      { path: "*", element: <NotFoundPage /> },
     ],
   },
 ]);

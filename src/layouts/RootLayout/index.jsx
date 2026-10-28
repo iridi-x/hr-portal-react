@@ -1,10 +1,13 @@
 import { NavLink, Outlet, useNavigation } from "react-router";
 import styles from "./index.module.css";
+import { logoutUser } from "../../features/auth/authSlice";
+import { useDispatch } from "react-redux";
 
 const navClass = ({ isActive }) => (isActive ? "nav-link active" : "nav-link");
 
 export default function RootLayout() {
   const navigation = useNavigation();
+  const dispach = useDispatch();
 
   return (
     <main className={styles.header}>
@@ -17,6 +20,7 @@ export default function RootLayout() {
         <NavLink className={navClass} to="/dashboard">
           my leave
         </NavLink>
+        <button onClick={dispach(logoutUser)}>Logout </button>
       </nav>
       <section className="navigation-monitor" aria-live="polite">
         <span>
