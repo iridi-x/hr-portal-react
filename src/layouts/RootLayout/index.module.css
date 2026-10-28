@@ -1,0 +1,13 @@
+.header {
+  width: 100%;
+  margin: 1rem 0 0;
+  border: 1px solid;
+  border-color: red;
+}
+
+.nav-items {
+  display: grid;
+  grid-template-areas: "title nav-items";
+  grid-template-columns: 3fr 1fr;
+  gap: 3px;
+}

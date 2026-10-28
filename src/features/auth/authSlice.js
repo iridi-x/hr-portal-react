@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getSession } from "./authApi";
+import { getSession, login } from "./authApi";
 
 const authSlice = createSlice({
   name: "auth",
@@ -26,6 +26,13 @@ export function bootstrapSession() {
     } catch {
       dispach(sessionCleared());
     }
+  };
+}
+
+export function loginUser(email, password) {
+  return async (dispach) => {
+    const { user, permissions } = await login(email, password);
+    dispach(sessionLoaded({ user, permissions }));
   };
 }
 

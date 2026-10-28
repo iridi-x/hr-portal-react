@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { login } from "../../features/auth/authApi";
+//import { login } from "../../features/auth/authApi";
+import { loginUser } from "../../features/auth/authSlice";
 import styles from "./LoginPage.module.css";
 import { useLocation, useNavigate } from "react-router";
 // after successful login thunk we need to
@@ -23,16 +24,17 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = location.state?.from?.pathname ?? "/dashboard";
+  const from = location.state?.from?.pathname ?? "/homepage";
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError(null);
     setPending(true);
     try {
-      await dispatch(login(email, password));
+      await dispatch(loginUser(email, password));
       navigate(from, { replace: true });
-    } catch {
+    } catch (e) {
+      console.log("error: ", e);
       setError("The email and password does not match....");
     } finally {
       setPending(false);

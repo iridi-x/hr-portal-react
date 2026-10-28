@@ -12,9 +12,6 @@ export default function RequireAuth() {
   if (status !== "authenticated") {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
-  if (status === "authenticated") {
-    return <Navigate to="/dashboard" replace />;
-  }
 
   return <Outlet />;
 }

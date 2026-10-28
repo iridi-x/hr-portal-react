@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useNavigation } from "react-router";
+import styles from "./index.module.css";
 
 const navClass = ({ isActive }) => (isActive ? "nav-link active" : "nav-link");
 
@@ -6,22 +7,16 @@ export default function RootLayout() {
   const navigation = useNavigation();
 
   return (
-    <main>
+    <main className={styles.header}>
       <div> this is the root layout</div>
 
-      <nav aria-label="Primary Navigation">
-        <ul className="nav-items">
-          <li>
-            <NavLink className={navClass} to="/">
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink className={navClass} to="/dashboard">
-              my leave
-            </NavLink>
-          </li>
-        </ul>
+      <nav aria-label="Primary Navigation" className="nav-items ">
+        <NavLink className={navClass} to="/homepage">
+          Home
+        </NavLink>
+        <NavLink className={navClass} to="/dashboard">
+          my leave
+        </NavLink>
       </nav>
       <section className="navigation-monitor" aria-live="polite">
         <span>

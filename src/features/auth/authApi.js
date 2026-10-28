@@ -2,6 +2,9 @@ import { mockUsers } from "./mocks/MockUsers";
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// TODO:
+// - connect this to an actual db or service
+
 export async function login(email, password) {
   await delay(300);
   const match = mockUsers.find(

@@ -9,6 +9,7 @@ import NotFoundPage from "../pages/NotFoundPage";
 import MyLeave from "../pages/MyLeave";
 import LoginPage from "../pages/LoginPage/LoginPage";
 import RequireAuth from "./guards/RequireAuth";
+import ForbiddenPage from "../pages/ForbiddenPage/ForbiddenPage";
 
 // delay function to mimic loading data or something else
 async function delayedLoader() {
@@ -20,20 +21,18 @@ async function delayedLoader() {
 }
 
 const router = createBrowserRouter([
+  { path: "login", element: <LoginPage /> },
   {
-    element: <RootLayout />,
+    element: <RequireAuth />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: "login", element: <LoginPage /> },
       // TODO:
-      // 1. add forbidden page here once it is created
       // 2. add RequrePermission for RBAC to routes
-      { path: "forbidden", element: <LoginPage /> },
+      { path: "forbidden", element: <ForbiddenPage /> },
       {
-        element: <RequireAuth />,
+        element: <RootLayout />,
         children: [
           {
-            path: "dashboard",
+            path: "/homepage",
             element: <HomePage />,
             children: [
               { index: true, loader: delayedLoader, element: <MyLeave /> },
