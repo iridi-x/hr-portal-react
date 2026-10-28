@@ -20,7 +20,7 @@ export default function RootLayout() {
         <NavLink className={navClass} to="/dashboard">
           my leave
         </NavLink>
-        <button onClick={dispach(logoutUser)}>Logout </button>
+        <button onClick={() => dispach(logoutUser())}>Logout </button>
       </nav>
       <section className="navigation-monitor" aria-live="polite">
         <span>
