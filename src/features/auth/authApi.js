@@ -1,5 +1,5 @@
 import { mockUsers } from "./mocks/MockUsers";
-
+import { permissionsForRole } from "./permissions";
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // TODO:
@@ -14,7 +14,7 @@ export async function login(email, password) {
 
   const { password: _, ...user } = match;
   sessionStorage.setItem("mockUserId", user.id);
-  return { user, permissions: user.permissions };
+  return { user, permissions: permissionsForRole(user.role) };
 }
 
 export async function getSession() {
@@ -23,7 +23,7 @@ export async function getSession() {
   const match = mockUsers.find((u) => u.id === id);
   if (!match) throw { status: 401 };
   const { password: _, ...user } = match;
-  return { user, permissions: user.permissions };
+  return { user, permissions: permissionsForRole(user.role) };
 }
 
 export async function logout() {

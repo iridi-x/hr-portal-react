@@ -1,5 +1,21 @@
 export const ROLE_PERMISSIONS = {
-  employee: ["leave:read"],
-  manager: ["leave:read", "leave:update", "employees:view"],
-  admin: ["leave:read", "leave:update", "employees:view", "employees:update"],
+  employee: ["leave:read", "leave:create"],
+  manager: [
+    "leave:read",
+    "leave:update",
+    "leave:create",
+    "leave:approve",
+    "employees:view",
+  ],
+  admin: [
+    "leave:read",
+    "leave:update",
+    "leave:approve",
+    "employees:view",
+    "employees:update",
+  ],
 };
+
+export function permissionsForRole(role) {
+  return ROLE_PERMISSIONS[role] ?? [];
+}

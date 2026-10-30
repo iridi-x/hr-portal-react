@@ -7,7 +7,6 @@ import { store } from "./app/store.js";
 
 import "./index.css";
 import { bootstrapSession } from "./features/auth/authSlice.js";
-//import App from "./App.jsx";
 
 store.dispatch(bootstrapSession());
 

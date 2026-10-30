@@ -1,12 +1,23 @@
 .form {
-  width: 5rem;
-  padding: 5px;
-  display: flex;
-  flex-direction: column;
-  border: 1px red;
-  border-radius: 5px;
+  composes: card stack from global;
+  width: min(24rem, 100%);
+  margin: var(--space-8) auto;
 }
 
-.primaryButton {
-  color: red;
+.error {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fieldGroup label {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
 }

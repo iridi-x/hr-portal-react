@@ -1,0 +1,46 @@
+:root {
+  /* Surfaces */
+  --color-bg: #14171f;
+  --color-surface: #1c2029;
+  --color-surface-raised: #252a35;
+  --color-border: #2f3542;
+
+  /* Text */
+  --color-text: #e6e9f0;
+  --color-text-secondary: #9aa3b5;
+
+  /* Accent — --color-on-accent is text sitting on a solid accent fill */
+  --color-accent: #7c9cff;
+  --color-accent-bg: #2a3350;
+  --color-accent-text: #b9c8ff;
+  --color-on-accent: #14171f;
+
+  /* Status — each -bg pairs with its matching color for pills and banners */
+  --color-success: #7fddb8;
+  --color-success-bg: #1e3a32;
+  --color-warning: #f2c97d;
+  --color-warning-bg: #3d3320;
+  --color-danger: #f5a3a7;
+  --color-danger-bg: #40252a;
+
+  /* Type */
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Shape */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+
+  /* Layout */
+  --content-width: 1100px;
+}

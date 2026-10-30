@@ -4,13 +4,13 @@ export const mockUsers = [
     email: "test@test.com",
     password: "admin",
     name: "Ada",
-    permissions: ["leave:read", "leave:update", "employees:update"],
+    role: "admin",
   },
   {
     id: 2,
     email: "othertest@test.com",
     password: "user",
     name: "Vic",
-    permissions: ["leave:read", "employees:view"],
+    role: "user",
   },
 ];

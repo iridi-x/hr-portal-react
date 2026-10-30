@@ -8,10 +8,6 @@ import { useLocation, useNavigate } from "react-router";
 // const from = location.state?.from?.pathname ?? "/dashboard"
 // navigate(from, {replace: true });
 //
-// TODO:
-//  1. Create Thunkk
-//  2. Add Form state and Validation
-//
 //
 
 export default function LoginPage() {
@@ -46,40 +42,48 @@ export default function LoginPage() {
 
   return (
     <>
-      <section className="">
+      <section className="container">
         <p>Please login</p>
         <form className={styles.form} onSubmit={handleSubmit}>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => {
-              setError(false);
-              setEmail(e.target.value);
-            }}
-            required
-          />
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="password"
-            value={password}
-            onChange={(e) => {
-              setError(false);
-              setPassword(e.target.value);
-            }}
-            required
-          />
+          <div className={styles.fieldGroup}>
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              className="field"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => {
+                setError(false);
+                setEmail(e.target.value);
+              }}
+              required
+            />
+          </div>
+          <div className={styles.fieldGroup}>
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              className="field"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => {
+                setError(false);
+                setPassword(e.target.value);
+              }}
+              required
+            />
+          </div>
 
-          {error && <p role="alert">{error}</p>}
-          <button
-            type="submit"
-            className={styles.primaryButton}
-            disabled={pending}
-          >
+          {error && (
+            <p role="alert" className={styles.error}>
+              {error}
+            </p>
+          )}
+          <button type="submit" className="btn btn-primary" disabled={pending}>
             {pending ? "Logging in..." : "Login"}
           </button>
         </form>
