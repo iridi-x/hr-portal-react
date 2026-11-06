@@ -1,0 +1,5 @@
+.form {
+  composes: card stack from global;
+  width: min(24rem, 100%);
+  margin: var(--space-8) auto;
+}
