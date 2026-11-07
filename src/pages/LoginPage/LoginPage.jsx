@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 //import { login } from "../../features/auth/authApi";
 import { loginUser } from "../../features/auth/authSlice";
 import styles from "./LoginPage.module.css";
-import { useLocation, useNavigate, Navigate } from "react-router";
+import { useLocation, useNavigate, Navigate, Link } from "react-router";
+import FormField from "../../components/FormField";
 //: after successful login thunk we need to
 // const from = location.state?.from?.pathname ?? "/dashboard"
 // navigate(from, {replace: true });
@@ -47,9 +48,9 @@ export default function LoginPage() {
         <p>Please login</p>
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className="field-group">
-            <label htmlFor="email">Email</label>
-            <input
+            <FormField
               id="email"
+              label="Email"
               name="email"
               className="field"
               type="email"
@@ -62,10 +63,10 @@ export default function LoginPage() {
               required
             />
           </div>
-          <div className={styles.fieldGroup}>
-            <label htmlFor="password">Password</label>
-            <input
+          <div className="field-group">
+            <FormField
               id="password"
+              label="Password"
               name="password"
               className="field"
               type="password"
@@ -77,6 +78,9 @@ export default function LoginPage() {
               }}
               required
             />
+            <p className="hint">
+              Don't have an account? <Link to="/signup">Sign up</Link>
+            </p>
           </div>
 
           {error && (

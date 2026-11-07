@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./index.module.css";
-import { useLocation, useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import FormField from "../../components/FormField";
 
 export default function SignUpPage() {
@@ -85,17 +85,19 @@ export default function SignUpPage() {
             id="password"
             label="Password"
             type="password"
-            autoComplete="current-password"
+            autoComplete="new-password"
             value={form.password}
             minLength={1}
+            maxLength={20}
             onChange={handleChange}
             required
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
           />
           <FormField
             id="confirmPassword"
             label="Confim Password"
             type="password"
-            autoComplete="current-password"
+            autoComplete="new-password"
             value={form.confirmPassword}
             onChange={handleChange}
             required
@@ -104,6 +106,9 @@ export default function SignUpPage() {
         {passwordMismatch && (
           <p className="form-error">Passwords do not match.</p>
         )}
+        <p className="hint">
+          Already have an account? <Link to="/loginin">Sign in</Link>
+        </p>
         <button className="btn" type="submit">
           Create Account
         </button>

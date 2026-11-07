@@ -23,3 +23,8 @@
   color: var(--color-danger);
   background: var(--color-danger-bg);
 }
+
+.hint {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
