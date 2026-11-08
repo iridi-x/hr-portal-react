@@ -8,7 +8,7 @@ const navClass = ({ isActive }) =>
 
 export default function RootLayout() {
   const navigation = useNavigation();
-  const dispach = useDispatch();
+  const dispatch = useDispatch();
 
   return (
     <div className={styles.layout}>
@@ -22,7 +22,7 @@ export default function RootLayout() {
           <NavLink className={navClass} to="/dashboard">
             my leave
           </NavLink>
-          <button className="btn" onClick={() => dispach(logoutUser())}>
+          <button className="btn" onClick={() => dispatch(logoutUser())}>
             Logout
           </button>
         </nav>
