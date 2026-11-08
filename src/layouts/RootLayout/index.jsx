@@ -1,31 +1,22 @@
-import { NavLink, Outlet, useNavigation } from "react-router";
+import { Outlet, useNavigation } from "react-router";
 import styles from "./index.module.css";
 import { logoutUser } from "../../features/auth/authSlice";
 import { useDispatch } from "react-redux";
-
-const navClass = ({ isActive }) =>
-  isActive ? `${styles.navLink} ${styles.active}` : styles.navLink;
+import PrimaryNav from "../../components/PrimaryNav";
 
 export default function RootLayout() {
   const navigation = useNavigation();
-  const dispatch = useDispatch();
+  const dispach = useDispatch();
 
   return (
     <div className={styles.layout}>
       <header className={styles.header}>
         <span className="brand">Basically ADP</span>
+        <PrimaryNav />
 
-        <nav aria-label="Primary Navigation" className={styles.navItems}>
-          <NavLink className={navClass} to="/homepage">
-            Home
-          </NavLink>
-          <NavLink className={navClass} to="/dashboard">
-            my leave
-          </NavLink>
-          <button className="btn" onClick={() => dispatch(logoutUser())}>
-            Logout
-          </button>
-        </nav>
+        <button className="btn" onClick={() => dispach(logoutUser())}>
+          Logout
+        </button>
       </header>
 
       <section className={styles.navigationMonitor} aria-live="polite">
