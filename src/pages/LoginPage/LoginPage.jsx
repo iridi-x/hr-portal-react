@@ -45,8 +45,11 @@ export default function LoginPage() {
   return (
     <>
       <section className="container">
-        <p>Please login</p>
         <form className={styles.form} onSubmit={handleSubmit}>
+          <p>Please login to continue</p>
+          <p className="hint">
+            Don't have an account? <Link to="/signup">Sign up</Link>
+          </p>
           <div className="field-group">
             <FormField
               id="email"
@@ -78,9 +81,6 @@ export default function LoginPage() {
               }}
               required
             />
-            <p className="hint">
-              Don't have an account? <Link to="/signup">Sign up</Link>
-            </p>
           </div>
 
           {error && (

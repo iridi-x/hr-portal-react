@@ -49,9 +49,11 @@ export default function SignUpPage() {
 
   return (
     <section className="container stack">
-      <h2>Welcome!</h2>
-      <h3>Enter your information below to create an account</h3>
       <form className={styles.form} onSubmit={handleSubmit}>
+        <h3>Enter your information below to create an account</h3>
+        <p className="hint">
+          Already have an account? <Link to="/loginin">Sign in</Link>
+        </p>
         <div className="field-groups">
           {error && <div className="form-error">{error}</div>}
           <FormField
@@ -106,9 +108,6 @@ export default function SignUpPage() {
         {passwordMismatch && (
           <p className="form-error">Passwords do not match.</p>
         )}
-        <p className="hint">
-          Already have an account? <Link to="/loginin">Sign in</Link>
-        </p>
         <button className="btn" type="submit">
           Create Account
         </button>

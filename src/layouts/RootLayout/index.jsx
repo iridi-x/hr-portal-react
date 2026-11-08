@@ -13,7 +13,7 @@ export default function RootLayout() {
   return (
     <div className={styles.layout}>
       <header className={styles.header}>
-        <div> this is the root layout</div>
+        <span className="brand">Basically ADP</span>
 
         <nav aria-label="Primary Navigation" className={styles.navItems}>
           <NavLink className={navClass} to="/homepage">
@@ -23,7 +23,7 @@ export default function RootLayout() {
             my leave
           </NavLink>
           <button className="btn" onClick={() => dispach(logoutUser())}>
-            Logout{" "}
+            Logout
           </button>
         </nav>
       </header>

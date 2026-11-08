@@ -11,6 +11,7 @@ import LoginPage from "../pages/LoginPage/LoginPage";
 import RequireAuth from "./guards/RequireAuth";
 import ForbiddenPage from "../pages/ForbiddenPage/ForbiddenPage";
 import SignUpPage from "../pages/SignUpPage";
+import AuthLayout from "../layouts/AuthLayout/AuthLayout";
 
 // delay function to mimic loading data or something else
 async function delayedLoader() {
@@ -22,8 +23,13 @@ async function delayedLoader() {
 }
 
 const router = createBrowserRouter([
-  { path: "login", element: <LoginPage /> },
-  { path: "signup", element: <SignUpPage /> },
+  {
+    element: <AuthLayout />,
+    children: [
+      { path: "login", element: <LoginPage /> },
+      { path: "signup", element: <SignUpPage /> },
+    ],
+  },
   {
     element: <RequireAuth />,
     children: [
