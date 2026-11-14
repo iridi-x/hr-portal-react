@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Basically ADP logo</title>
+  <desc id="desc">A playful red ADP-inspired wordmark with Basically lettering, sunglasses, and shrugging arms.</desc>
+  <defs>
+    <style>
+      .basically { font-family: "Brush Script MT", "Segoe Script", "URW Chancery L", cursive; font-size: 150px; font-weight: 700; fill: #ffffff; }
+      .adp { font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-size: 300px; font-weight: 900; font-style: italic; letter-spacing: -22px; fill: #e31837; }
+    </style>
+  </defs>
+  <g transform="translate(0,0)">
+    <text class="basically" x="340" y="180">Basically</text>
+    <path d="M355 202 C520 164 700 160 890 177" fill="none" stroke="#e31837" stroke-width="13" stroke-linecap="round"/>
+    <text class="adp" x="290" y="455">ADP</text>
+    <!-- sunglasses -->
+    <g transform="translate(800 245) rotate(-3)">
+      <path d="M0 0 L188 -8 L180 62 Q176 91 145 91 L107 91 Q80 91 75 62 L70 27 L62 62 Q57 91 29 91 L-8 91 Q-38 91 -40 62 L-44 5 Z" fill="#ffffff"/>
+      <path d="M-20 13 L-4 13 L-21 54 L-35 54 Z M91 10 L109 9 L91 53 L76 53 Z" fill="#fff" opacity=".9"/>
+    </g>
+    <!-- left shrugging arm -->
+    <g fill="none" stroke="#e31837" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M300 380 C255 353 235 325 205 310"/>
+      <path d="M207 311 C180 286 160 286 150 300 C143 311 158 323 177 332 C153 330 140 342 149 354 C160 369 190 370 215 359"/>
+      <!-- right shrugging arm -->
+      <path d="M970 374 C1015 349 1034 322 1060 306"/>
+      <path d="M1058 307 C1081 282 1102 282 1112 296 C1120 307 1105 320 1088 329 C1112 327 1127 339 1118 351 C1107 366 1078 368 1052 356"/>
+    </g>
+    <g fill="#e31837">
+      <path d="M1002 150 l18 -31" stroke="#e31837" stroke-width="13" stroke-linecap="round"/>
+      <path d="M1045 165 l29 -23" stroke="#e31837" stroke-width="13" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
