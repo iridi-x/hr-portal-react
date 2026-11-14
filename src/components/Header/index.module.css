@@ -12,11 +12,6 @@
   color: var(--color-text-secondary);
 }
 
-.logo {
-  height: 75px;
-  width: 150px;
-}
-
 .row {
   display: grid;
   grid-template-columns: auto 1fr;
