@@ -52,7 +52,7 @@ export default function SignUpPage() {
       <form className={styles.form} onSubmit={handleSubmit}>
         <h3>Enter your information below to create an account</h3>
         <p className="hint">
-          Already have an account? <Link to="/loginin">Sign in</Link>
+          Already have an account? <Link to="/login">Sign in</Link>
         </p>
         <div className="field-groups">
           {error && <div className="form-error">{error}</div>}
