@@ -8,7 +8,7 @@ export default function RequireGuest() {
 
   if (authStatus === "loading") return <LoadingSpinner />;
   if (authStatus === "authenticated") {
-    const from = location.state?.pathname ?? "/homepage";
+    const from = location.state?.from?.pathname ?? "/homepage";
     return <Navigate to={from} replace />;
   }
 

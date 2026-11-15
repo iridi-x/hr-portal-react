@@ -1,15 +1,9 @@
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-//import { login } from "../../features/auth/authApi";
+import { useDispatch } from "react-redux";
 import { loginUser } from "../../features/auth/authSlice";
 import styles from "./LoginPage.module.css";
-import { useLocation, useNavigate, Navigate, Link } from "react-router";
+import { useLocation, useNavigate, Link } from "react-router";
 import FormField from "../../components/FormField";
-//: after successful login thunk we need to
-// const from = location.state?.from?.pathname ?? "/dashboard"
-// navigate(from, {replace: true });
-//
-//
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -22,10 +16,6 @@ export default function LoginPage() {
   const location = useLocation();
 
   const from = location.state?.from?.pathname ?? "/homepage";
-
-  const status = useSelector((s) => s.auth.status);
-
-  if (status === "authenticated") return <Navigate to={from} replace />;
 
   async function handleSubmit(e) {
     e.preventDefault();
