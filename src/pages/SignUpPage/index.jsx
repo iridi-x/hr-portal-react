@@ -2,6 +2,7 @@ import { useState } from "react";
 import styles from "./index.module.css";
 import { useNavigate, Link } from "react-router";
 import FormField from "../../components/FormField";
+import { signUp } from "../../features/auth/authApi";
 
 export default function SignUpPage() {
   const [form, setForm] = useState({
@@ -30,10 +31,11 @@ export default function SignUpPage() {
     setPending(true);
     // create the new account
     try {
-      console.log("create the account with details: ", { ...form });
+      const { confirmPassword: _, ...details } = form;
+      await signUp(details);
       navigate("/login", { replace: true });
     } catch (e) {
-      setError("Could not create your account: ", e);
+      setError(e.message ?? "Could not create your account");
     } finally {
       setPending(false);
     }
@@ -108,7 +110,7 @@ export default function SignUpPage() {
         {passwordMismatch && (
           <p className="form-error">Passwords do not match.</p>
         )}
-        <button className="btn" type="submit">
+        <button className="btn" type="submit" disabled={pending}>
           Create Account
         </button>
       </form>
