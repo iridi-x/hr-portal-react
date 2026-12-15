@@ -13,15 +13,10 @@ import ForbiddenPage from "../pages/ForbiddenPage/ForbiddenPage";
 import SignUpPage from "../pages/SignUpPage";
 import AuthLayout from "../layouts/AuthLayout/AuthLayout";
 import RequireGuest from "./guards/RequireGuest";
-
-// delay function to mimic loading data or something else
-async function delayedLoader() {
-  await new Promise((resolve) => {
-    setTimeout(resolve, 1200);
-  });
-
-  return null;
-}
+import RequirePermission from "./guards/RequirePermission";
+import ManageLeave from "../pages/ManageLeave";
+import EmployeesPage from "../pages/Employees";
+import EmployeeProfile from "../pages/EmployeeProfile";
 
 const router = createBrowserRouter([
   {
@@ -39,8 +34,6 @@ const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     children: [
-      // TODO:
-      // 2. add RequrePermission for RBAC to routes
       { path: "forbidden", element: <ForbiddenPage /> },
       {
         element: <RootLayout />,
@@ -51,7 +44,21 @@ const router = createBrowserRouter([
             element: <HomePage />,
             children: [],
           },
-          { path: "/myleave", loader: delayedLoader, element: <MyLeave /> },
+          {
+            element: <RequirePermission permission="leave:read" />,
+            children: [{ path: "/myleave", element: <MyLeave /> }],
+          },
+          {
+            element: <RequirePermission permission="leave:approve" />,
+            children: [{ path: "/manageleave", element: <ManageLeave /> }],
+          },
+          {
+            element: <RequirePermission permission="employees:view" />,
+            children: [
+              { path: "/employees", element: <EmployeesPage /> },
+              { path: "/employees/:id", element: <EmployeeProfile /> },
+            ],
+          },
           { path: "*", element: <NotFoundPage /> },
         ],
       },

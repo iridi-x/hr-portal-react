@@ -91,8 +91,7 @@ export default function SignUpPage() {
             type="password"
             autoComplete="new-password"
             value={form.password}
-            minLength={1}
-            maxLength={20}
+            minLength={8}
             onChange={handleChange}
             required
             pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"

@@ -2,7 +2,7 @@ import { mockUsers } from "./seed/MockUsers";
 import { seedLeave } from "./seed/MockLeave";
 
 const DB_KEY = "hrportal:db";
-const SEED_VERSION = 1;
+const SEED_VERSION = 2;
 
 function seed() {
   const db = { version: SEED_VERSION, users: mockUsers, leave: seedLeave };
@@ -43,4 +43,13 @@ export function insert(table, record) {
 
 export function resetDb() {
   return seed();
+}
+
+export function update(table, id, changes) {
+  const db = load();
+  const row = db[table].find((r) => r.id === id);
+  if (!row) throw { status: 404, message: "Record not found" };
+  Object.assign(row, changes);
+  save(db);
+  return row;
 }

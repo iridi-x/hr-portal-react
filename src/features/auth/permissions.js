@@ -9,6 +9,7 @@ export const ROLE_PERMISSIONS = {
   ],
   admin: [
     "leave:read",
+    "leave:create",
     "leave:update",
     "leave:approve",
     "employees:view",

@@ -1,4 +1,3 @@
-import { mockUsers } from "/src/mocks/seed/MockUsers";
 import { permissionsForRole } from "./permissions";
 import { findOne, insert } from "../../mocks/db.js";
 
@@ -6,7 +5,6 @@ const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // TODO:
 // - connect this to an actual db or service
-// - swtich new users to unassigned and let a manager or admin asssin role.
 //
 function stripPassword({ password: _, ...user }) {
   return user;
@@ -14,9 +12,11 @@ function stripPassword({ password: _, ...user }) {
 
 export async function login(email, password) {
   await delay(300);
+  // sign-up stores emails lowercased, so compare the same way
+  const normalized = email.trim().toLowerCase();
   const match = findOne(
     "users",
-    (u) => u.email === email && u.password === password,
+    (u) => u.email === normalized && u.password === password,
   );
   if (!match) throw { status: 401 };
 
@@ -28,7 +28,7 @@ export async function login(email, password) {
 export async function getSession() {
   await delay(300);
   const id = Number(sessionStorage.getItem("mockUserId"));
-  const match = mockUsers.find((u) => u.id === id);
+  const match = findOne("users", (u) => u.id === id);
   if (!match) throw { status: 401 };
   const { password: _, ...user } = match;
   return { user, permissions: permissionsForRole(user.role) };
@@ -41,7 +41,7 @@ export async function logout() {
 export async function signUp({ first_name, last_name, email, password }) {
   await delay(300);
   const normalized = email.trim().toLowerCase();
-  if (findOne("users", (u) => e.email === normalized)) {
+  if (findOne("users", (u) => u.email === normalized)) {
     throw { status: 409, message: "An account with that email already exists" };
   }
   const created = insert("users", {
@@ -49,7 +49,8 @@ export async function signUp({ first_name, last_name, email, password }) {
     last_name,
     email: normalized,
     password,
-    role: "employee",
+    // no permissions until an admin assigns a real role
+    role: "unassigned",
   });
   return stripPassword(created);
 }

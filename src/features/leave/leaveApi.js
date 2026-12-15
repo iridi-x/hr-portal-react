@@ -1,4 +1,4 @@
-import { getAll, insert, update } from "../../mocks/db";
+import { findOne, getAll, insert, update } from "../../mocks/db";
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -7,7 +7,11 @@ export async function createLeaveRequest(
   { type, startDate, endDate, reason },
 ) {
   await delay(300);
-  insert("leave", {
+  // YYYY-MM-DD strings sort correctly as plain text
+  if (endDate < startDate) {
+    throw { message: "End date can't be before the start date." };
+  }
+  return insert("leave", {
     userId,
     type,
     startDate,
@@ -20,7 +24,7 @@ export async function createLeaveRequest(
 
 export async function getAllLeaveRequest() {
   await delay(300);
-  return getAll("Leave");
+  return getAll("leave");
 }
 
 export async function getLeaveForUser(userId) {
@@ -30,5 +34,13 @@ export async function getLeaveForUser(userId) {
 
 export async function setLeaveStatus(id, status, reviewerId) {
   await delay(300);
-  return update("leave", id, { status, reviewedBy: reviewerId });
+  const request = findOne("leave", (l) => l.id === id);
+  if (request?.status !== "pending") {
+    throw { message: "This request was already reviewed." };
+  }
+  return update("leave", id, {
+    status,
+    reviewedBy: reviewerId,
+    reviewedAt: new Date().toISOString(),
+  });
 }
