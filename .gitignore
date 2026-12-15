@@ -1,3 +1,7 @@
 node_modules/
 .env
 
+
+# diagrams and notes (local only)
+*.drawio
+*.drawio.bkp
