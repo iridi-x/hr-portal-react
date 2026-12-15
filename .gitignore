@@ -5,3 +5,7 @@ node_modules/
 # diagrams and notes (local only)
 *.drawio
 *.drawio.bkp
+
+# submission screenshots (local only)
+screenshots/
+hr-portal-screenshots.zip

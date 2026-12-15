@@ -34,11 +34,11 @@ const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     children: [
-      { path: "forbidden", element: <ForbiddenPage /> },
       {
         element: <RootLayout />,
         children: [
           { index: true, element: <Navigate to="/homepage" replace /> },
+          { path: "/forbidden", element: <ForbiddenPage /> },
           {
             path: "/homepage",
             element: <HomePage />,
