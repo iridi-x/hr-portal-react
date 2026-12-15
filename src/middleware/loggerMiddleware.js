@@ -1,7 +1,4 @@
-// TODO 1: Implement loggerMiddleware with the standard Redux middleware
-// signature. Log previous state, action, and next state.
-// END OF TODO 1
-
+// Logs the previous state, the action, and the next state for every dispatch.
 const loggerMiddleware = (store) => (next) => (action) => {
   console.group(`Redux action: ${action.type}`);
   console.log("Previous State: ", store.getState());
